@@ -19,8 +19,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Ejecutando pruebas...'
-                sh 'echo "Tests completados correctamente"'
+                echo 'Pipeline ejecutado automáticamente desde GitHub'
             }
         }
     }
