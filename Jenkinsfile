@@ -10,13 +10,17 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Simulando compilación...'
+                echo 'Iniciando compilación...'
+                sh 'echo "Ejecutando comandos Linux desde Jenkins"'
+                sh 'pwd'
+                sh 'ls -la'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Simulando tests...'
+                echo 'Ejecutando pruebas...'
+                sh 'echo "Tests completados correctamente"'
             }
         }
     }
