@@ -1,31 +1,34 @@
 pipeline {
-    agent any
+    agent {
+        kubernetes {
+            yaml '''
+                apiVersion: v1
+                kind: Pod
+                spec:
+                containers:
+                - name: python
+                    image: python:3.12-slim
+                    command:
+                    - cat
+                    tty: true
+            '''
+        }
+    }
 
     stages {
         stage('Check Python') {
             steps {
-                sh 'python3 --version'
-            }
-        }
-
-        stage('Checkout') {
-            steps {
-                echo 'Repositorio descargado correctamente'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Iniciando compilación...'
-                sh 'echo "Ejecutando comandos Linux desde Jenkins"'
-                sh 'pwd'
-                sh 'ls -la'
+                container('python') {
+                    sh 'python3 --version'
+                }
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Pipeline ejecutado automáticamente desde GitHub'
+                container('python') {
+                    sh 'python3 -m unittest discover -v'
+                }
             }
         }
     }
