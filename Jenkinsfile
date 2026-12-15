@@ -27,9 +27,17 @@ spec:
         stage('Test') {
             steps {
                 container('python') {
-                    sh 'python3 -m unittest discover -v'
+                    sh 'python3 -m pip install --no-cache-dir unittest-xml-reporting'
+                    sh 'mkdir -p test-reports'
+                    sh 'python3 -m xmlrunner discover -v -o test-reports'
                 }
             }
+        }
+    }
+
+    post {
+        always {
+            junit 'test-reports/*.xml'
         }
     }
 }
