@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+	stage('Check Python') {
+    	steps {
+        	sh 'python3 --version'
+	    }
+	}
+
     stages {
         stage('Checkout') {
             steps {
