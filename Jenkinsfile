@@ -2,16 +2,16 @@ pipeline {
     agent {
         kubernetes {
             yaml '''
-                apiVersion: v1
-                kind: Pod
-                spec:
-                containers:
-                - name: python
-                    image: python:3.12-slim
-                    command:
-                    - cat
-                    tty: true
-            '''
+apiVersion: v1
+kind: Pod
+spec:
+  containers:
+    - name: python
+      image: python:3.12-slim
+      command:
+        - cat
+      tty: true
+'''
         }
     }
 
