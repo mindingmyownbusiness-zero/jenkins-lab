@@ -1,13 +1,13 @@
 pipeline {
     agent any
 
-	stage('Check Python') {
-    	steps {
-        	sh 'python3 --version'
-	    }
-	}
-
     stages {
+        stage('Check Python') {
+            steps {
+                sh 'python3 --version'
+            }
+        }
+
         stage('Checkout') {
             steps {
                 echo 'Repositorio descargado correctamente'
