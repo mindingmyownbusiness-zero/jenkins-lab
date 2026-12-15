@@ -38,6 +38,9 @@ spec:
     post {
         always {
             junit 'test-reports/*.xml'
+
+            archiveArtifacts artifacts: 'test-reports/*.xml',
+                            fingerprint: true
         }
     }
 }
